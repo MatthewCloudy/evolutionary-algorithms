@@ -6,15 +6,7 @@ from gradient_solver import *
 from matplotlib import pyplot as plt
 
 
-def test1_quadratic():
-    solver_result = solver_grad(
-        f3,
-        [10] * 10,
-        SolverParametersGrad(1e-7, 1000, 1.0),
-    )
-    show_results(solver_result, 1.0)
-
-def test_f3():
+def test_evol_f3():
 
     samples = 1
     dimension = 10
@@ -32,7 +24,7 @@ def test_f3():
     print(f"Avg = {np.mean(values)}")
     print(f"Min = {min(values)}")
 
-def test_f19():
+def test_evol_f19():
 
     samples = 1
     dimension = 10
@@ -48,6 +40,25 @@ def test_f19():
 
     print(f"Avg = {np.mean(values)}")
     print(f"Min = {min(values)}")
+
+
+def test1_grad_f3():
+    solver_result = solver_grad(
+        f3,
+        [3] * 10,
+        SolverParametersGrad(1e-3, 10000, 0.00001),
+    )
+    show_results(solver_result, 1.0)
+
+
+def test1_grad_f19():
+    solver_result = solver_grad(
+        f19,
+        [3] * 10,
+        SolverParametersGrad(1e-3, 1000, 0.1),
+    )
+    show_results(solver_result, 1.0)
+
 
 def show_results(result, alpha):
     print(f"Wartość f. celu: {result.value}")
@@ -65,9 +76,12 @@ def show_results(result, alpha):
     plt.ylabel("Wartość funkcji celu")
     plt.show()
 
-if __name__ == '__main__':
-    # test_f3()
-    # test_f19()
-    test1_quadratic()
+def ddd():
+    print(gradient(f3,[5]*10))
 
+if __name__ == '__main__':
+    # test_evol_f3()
+    # test_evol_f19()
+    # test1_grad_f3()
+    test1_grad_f19()
 

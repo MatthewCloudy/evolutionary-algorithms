@@ -19,6 +19,16 @@ class SolverResultGrad:
         self.iter_done = iter_done
         self.approx_values = approx_values
 
+def gradient(eval_func, x_k):
+    h = 1e-5
+    x_k = nmp.array(x_k, dtype=float)
+    grad = nmp.zeros_like(x_k, dtype=float)
+    for i in range(len(x_k)):
+        x_plus = x_k.copy()
+        x_plus[i] += h
+        grad[i] = (eval_func(nmp.array([x_plus]))[0] - eval_func(nmp.array([x_k]))[0]) / h
+    return grad
+
 
 def solver_grad(
     eval_func: Callable[[Sequence[float]], float],
@@ -27,28 +37,27 @@ def solver_grad(
 ) -> SolverResultGrad:
 
     x_k = np.array(x0, dtype=float)
-    gradient_func = grad(eval_func)
-    approx_values = [eval_func([x0])[0]]
+    # gradient_func = grad(eval_func)
+    approx_values = [eval_func(nmp.array([x0], dtype=float))[0]]
     alfa_0 = params.alpha
     alfa = params.alpha
     k = 1.0
     iter_done = 1
     for i in range(params.iter_max):
-        if nmp.linalg.norm(gradient_func([x_k])) < params.eps:
+        if nmp.linalg.norm(gradient(eval_func, x0)) < params.eps:
             break
-        x_k = x_k - alfa * gradient_func([x_k])
+        x_k = x_k - alfa * gradient(eval_func, x0)
         if params.change_alpha:
             alfa = alfa_0 / (1 + k * i)
         else:
             alfa = alfa_0
         # print(gradient_func(x_k))
-        approx_values.append(eval_func([x_k.tolist()])[0])
+        approx_values.append(eval_func(nmp.array([x_k.tolist()], dtype=float))[0])
 
-    return SolverResultGrad(x_k, eval_func([x_k])[0], i, approx_values)
-
+    return SolverResultGrad(x_k, eval_func(nmp.array([x_k], dtype=float))[0], i, approx_values)
 
 def quadratic_fun(seq: Sequence[float]) -> float:
-    return sum(np.array(seq, dtype=float) ** 2)
+    return nmp.sum(nmp.array(seq, dtype=float) ** 2)
 
 
 def rosenbrock_fun(seq: Sequence[float]) -> float:
