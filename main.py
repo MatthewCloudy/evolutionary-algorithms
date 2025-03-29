@@ -82,10 +82,6 @@ def show_results(result, alpha):
     plt.show()
 
 
-def ddd():
-    print(gradient(f3, [5] * 10))
-
-
 if __name__ == "__main__":
     test_evol_f3()
     # test_evol_f19()
