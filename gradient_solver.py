@@ -4,6 +4,7 @@ from autograd import grad
 from typing import Sequence, Callable
 import numpy as nmp
 
+
 class SolverParametersGrad:
     def __init__(self, eps=1e-8, iter_max=100, alpha=1.0, change_alpha=True):
         self.eps = eps
@@ -19,6 +20,7 @@ class SolverResultGrad:
         self.iter_done = iter_done
         self.approx_values = approx_values
 
+
 def gradient(eval_func, x_k):
     h = 1e-5
     x_k = nmp.array(x_k, dtype=float)
@@ -26,7 +28,9 @@ def gradient(eval_func, x_k):
     for i in range(len(x_k)):
         x_plus = x_k.copy()
         x_plus[i] += h
-        grad[i] = (eval_func(nmp.array([x_plus]))[0] - eval_func(nmp.array([x_k]))[0]) / h
+        grad[i] = (
+            eval_func(nmp.array([x_plus]))[0] - eval_func(nmp.array([x_k]))[0]
+        ) / h
     return grad
 
 
@@ -54,7 +58,10 @@ def solver_grad(
         # print(gradient_func(x_k))
         approx_values.append(eval_func(nmp.array([x_k.tolist()], dtype=float))[0])
 
-    return SolverResultGrad(x_k, eval_func(nmp.array([x_k], dtype=float))[0], i, approx_values)
+    return SolverResultGrad(
+        x_k, eval_func(nmp.array([x_k], dtype=float))[0], i, approx_values
+    )
+
 
 def quadratic_fun(seq: Sequence[float]) -> float:
     return nmp.sum(nmp.array(seq, dtype=float) ** 2)
